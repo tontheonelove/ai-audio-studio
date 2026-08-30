@@ -2,6 +2,7 @@
 chcp 65001 >nul
 setlocal
 title AI Studio - Production Build
+if exist "%~dp0.runtime\node\node.exe" set "PATH=%~dp0.runtime\node;%PATH%"
 cd /d "%~dp0frontend"
 
 echo.

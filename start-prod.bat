@@ -3,6 +3,7 @@ chcp 65001 >nul
 setlocal
 title AI Studio - Production
 cd /d "%~dp0"
+if exist "%~dp0.runtime\node\node.exe" set "PATH=%~dp0.runtime\node;%PATH%"
 
 if not exist "%~dp0frontend\.next\" goto :nobuild
 

@@ -87,7 +87,7 @@
 | **RAM** | 16 GB | 32 GB |
 | **พื้นที่ดิสก์** | 15 GB | 20 GB ขึ้นไป (สำหรับโมเดล AI) |
 | **Python** | 3.10 - 3.12 | 3.11 |
-| **Node.js** | 18.18 ขึ้นไป | 20 LTS |
+| **Node.js** | Windows installer โหลดให้อัตโนมัติ | 24 LTS |
 | **FFmpeg** | Windows installer โหลดให้อัตโนมัติ | FFmpeg Essentials |
 | **OS** | Windows 10/11, Linux | Windows 11 |
 
@@ -110,8 +110,7 @@
 
 ### ขั้นตอนที่ 1: ติดตั้งโปรแกรมที่ต้องมีก่อน
 1. **Python 3.10-3.12** → [python.org](https://www.python.org/downloads/) → ⚠️ **ติ๊ก "Add Python to PATH"** ตอนติดตั้ง!
-2. **Node.js 18.18+** → [nodejs.org](https://nodejs.org/)
-3. **Git** → [git-scm.com](https://git-scm.com/)
+2. **Git** → [git-scm.com](https://git-scm.com/)
 
 ### ขั้นตอนที่ 2: โคลนโปรเจค
 ```bash
@@ -121,6 +120,8 @@ cd subtitle-ai-dashboard
 
 ### ขั้นตอนที่ 3: FFmpeg
 Windows installer จะดาวน์โหลด FFmpeg Essentials และตรวจ SHA-256 ให้อัตโนมัติเมื่อไม่พบ FFmpeg ในเครื่อง จากนั้นวาง `ffmpeg.exe` และ `ffprobe.exe` ไว้ใน `backend/` โดยไม่แก้ PATH ของระบบ
+
+ตัว installer จะดาวน์โหลด Node.js 24 LTS แบบ portable พร้อมตรวจ SHA-256 ไว้ที่ `.runtime/node/` เช่นกัน หากไม่มี Node.js รุ่นที่รองรับในเครื่อง
 
 ### ขั้นตอนที่ 4: ติดตั้ง (double-click) เลือกให้ถูกต้อง
 ```
@@ -215,6 +216,10 @@ chmod +x linux-*.sh
 ### ❌ ไม่พบ FFmpeg
 - ตรวจการเชื่อมต่ออินเทอร์เน็ต แล้วรัน Windows installer ใหม่
 - หรือดาวน์โหลด [FFmpeg Essentials](https://www.gyan.dev/ffmpeg/builds/) แล้ววาง `ffmpeg.exe` และ `ffprobe.exe` ในโฟลเดอร์ `backend/`
+
+### ❌ ดาวน์โหลด Node.js ไม่ได้
+- ตรวจการเชื่อมต่ออินเทอร์เน็ต แล้วรัน Windows installer ใหม่
+- ตัว portable runtime จะอยู่ใน `.runtime/node/` และไม่แก้ Node.js ที่ติดตั้งระดับระบบ
 
 ### ❌ ดาวน์โหลดโมเดลช้า / ไม่ได้
 - โมเดลจะดาวน์โหลดจาก **HuggingFace mirror** อัตโนมัติ (ตั้งค่าไว้แล้วในโปรแกรม)

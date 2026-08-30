@@ -18,9 +18,36 @@ if not defined PYTHON goto :nopython
 echo [OK] พบ Python:
 %PYTHON% --version
 
-REM ---- [2] ตรวจ Node.js ----
+REM ---- [2] ตรวจ/ติดตั้ง Node.js ----
+set "LOCAL_NODE_DIR=%~dp0.runtime\node"
+if not exist "%LOCAL_NODE_DIR%\node.exe" goto :check_system_node
+"%LOCAL_NODE_DIR%\node.exe" -e "const [major, minor] = process.versions.node.split('.').map(Number); const ok = major >= 24 || (major === 22 && minor >= 13); process.exit(ok ? 0 : 1)" >nul 2>&1
+if errorlevel 1 goto :check_system_node
+call "%LOCAL_NODE_DIR%\npm.cmd" --version >nul 2>&1
+if errorlevel 1 goto :check_system_node
+set "PATH=%LOCAL_NODE_DIR%;%PATH%"
+goto :node_ready
+
+:check_system_node
 where node >nul 2>&1
-if errorlevel 1 goto :nonode
+if errorlevel 1 goto :download_node
+node -e "const [major, minor] = process.versions.node.split('.').map(Number); const ok = major >= 24 || (major === 22 && minor >= 13); process.exit(ok ? 0 : 1)" >nul 2>&1
+if errorlevel 1 goto :download_node
+call npm --version >nul 2>&1
+if not errorlevel 1 goto :node_ready
+
+:download_node
+echo.
+echo [..] ไม่พบ Node.js รุ่นที่รองรับ - กำลังดาวน์โหลด Node.js 24 LTS (~40 MB) ...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0windows-install-node.ps1" -DestinationDirectory "%LOCAL_NODE_DIR%"
+if errorlevel 1 goto :nodeerror
+set "PATH=%LOCAL_NODE_DIR%;%PATH%"
+
+:node_ready
+node -e "const [major, minor] = process.versions.node.split('.').map(Number); const ok = major >= 24 || (major === 22 && minor >= 13); process.exit(ok ? 0 : 1)" >nul 2>&1
+if errorlevel 1 goto :nodeerror
+call npm --version >nul 2>&1
+if errorlevel 1 goto :nodeerror
 echo [OK] พบ Node.js:
 node --version
 
@@ -109,10 +136,10 @@ echo         กรุณาติดตั้ง Python 3.10 - 3.12 จาก h
 echo         และ "ติ๊ก Add Python to PATH" ตอนติดตั้ง (สำคัญมาก)
 goto :end
 
-:nonode
+:nodeerror
 echo.
-echo [ERROR] ไม่พบ Node.js!
-echo         กรุณาติดตั้ง Node.js 18 ขึ้นไป จาก https://nodejs.org/
+echo [ERROR] ดาวน์โหลดหรือตรวจสอบ Node.js/npm ไม่สำเร็จ
+echo         ตรวจการเชื่อมต่ออินเทอร์เน็ต แล้วรัน installer ใหม่
 goto :end
 
 :error
