@@ -34,7 +34,7 @@ if not defined PYTHON_CMD (
     if not errorlevel 1 set "PYTHON_CMD=py -3.12"
 )
 if not defined PYTHON_CMD (
-    python -c "import sys; raise SystemExit(0 if (3, 10) ^<= sys.version_info[:2] ^<= (3, 12) else 1)" >nul 2>&1
+    python -c "import sys; raise SystemExit(0 if sys.version_info[:2] in ((3, 10), (3, 11), (3, 12)) else 1)" >nul 2>&1
     if not errorlevel 1 set "PYTHON_CMD=python"
 )
 if not defined PYTHON_CMD goto :nopython
@@ -113,7 +113,7 @@ if not exist "%~dp0backend\venv\" (
 REM ---- [5] ตรวจ venv + upgrade pip ----
 set "VENV_PYTHON=%~dp0backend\venv\Scripts\python.exe"
 if not exist "%VENV_PYTHON%" goto :badvenv
-"%VENV_PYTHON%" -c "import sys; raise SystemExit(0 if (3, 10) ^<= sys.version_info[:2] ^<= (3, 12) else 1)" >nul 2>&1
+"%VENV_PYTHON%" -c "import sys; version = sys.version_info[:2]; ok = version in ((3, 10), (3, 11), (3, 12)); print('[OK]' if ok else '[ERROR]', 'Python venv:', sys.version.split()[0]); raise SystemExit(0 if ok else 1)"
 if errorlevel 1 goto :badvenv
 "%VENV_PYTHON%" -m pip install --upgrade pip
 if errorlevel 1 goto :error
