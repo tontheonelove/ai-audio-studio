@@ -88,7 +88,7 @@
 | **พื้นที่ดิสก์** | 15 GB | 20 GB ขึ้นไป (สำหรับโมเดล AI) |
 | **Python** | 3.10 - 3.12 | 3.11 |
 | **Node.js** | 18.18 ขึ้นไป | 20 LTS |
-| **FFmpeg** | ต้องมี | - |
+| **FFmpeg** | Windows installer โหลดให้อัตโนมัติ | FFmpeg Essentials |
 | **OS** | Windows 10/11, Linux | Windows 11 |
 
 > ⚠️ **หมายเหตุ:** GPU NVIDIA เก่ากว่า RTX 2000 จะช้ามาก / CPU-only จะช้ามากๆ — แนะนำใช้ GPU ที่รองรับ CUDA
@@ -111,8 +111,7 @@
 ### ขั้นตอนที่ 1: ติดตั้งโปรแกรมที่ต้องมีก่อน
 1. **Python 3.10-3.12** → [python.org](https://www.python.org/downloads/) → ⚠️ **ติ๊ก "Add Python to PATH"** ตอนติดตั้ง!
 2. **Node.js 18.18+** → [nodejs.org](https://nodejs.org/)
-3. **FFmpeg** → [gyan.dev/ffmpeg/builds](https://www.gyan.dev/ffmpeg/builds/) (ดาวน์โหลด `ffmpeg-release-essentials.zip`)
-4. **Git** → [git-scm.com](https://git-scm.com/)
+3. **Git** → [git-scm.com](https://git-scm.com/)
 
 ### ขั้นตอนที่ 2: โคลนโปรเจค
 ```bash
@@ -120,9 +119,8 @@ git clone https://github.com/tontheonelove/ai-audio-studio.git
 cd subtitle-ai-dashboard
 ```
 
-### ขั้นตอนที่ 3: วาง FFmpeg
-คัดลอก `ffmpeg.exe` ไปวางในโฟลเดอร์ `backend/`
-> 💡 โปรแกรมจะเพิ่ม FFmpeg เข้า PATH ให้อัตโนมัติ (ไม่งั้นต้อง add PATH เอง)
+### ขั้นตอนที่ 3: FFmpeg
+Windows installer จะดาวน์โหลด FFmpeg Essentials และตรวจ SHA-256 ให้อัตโนมัติเมื่อไม่พบ FFmpeg ในเครื่อง จากนั้นวาง `ffmpeg.exe` และ `ffprobe.exe` ไว้ใน `backend/` โดยไม่แก้ PATH ของระบบ
 
 ### ขั้นตอนที่ 4: ติดตั้ง (double-click) เลือกให้ถูกต้อง
 ```
@@ -215,8 +213,8 @@ chmod +x linux-*.sh
 - สำหรับ RTX 50 Series ให้ลบ `backend\venv` แล้วรัน `windows-install-rtx50-only.bat` ใหม่ เพื่อให้ติดตั้ง PyTorch CUDA 12.8 ชุดที่ถูกต้อง
 
 ### ❌ ไม่พบ FFmpeg
-- ดาวน์โหลด FFmpeg แล้ววาง `ffmpeg.exe` ในโฟลเดอร์ `backend/`
-- หรือเพิ่ม FFmpeg ใน PATH ของระบบ
+- ตรวจการเชื่อมต่ออินเทอร์เน็ต แล้วรัน Windows installer ใหม่
+- หรือดาวน์โหลด [FFmpeg Essentials](https://www.gyan.dev/ffmpeg/builds/) แล้ววาง `ffmpeg.exe` และ `ffprobe.exe` ในโฟลเดอร์ `backend/`
 
 ### ❌ ดาวน์โหลดโมเดลช้า / ไม่ได้
 - โมเดลจะดาวน์โหลดจาก **HuggingFace mirror** อัตโนมัติ (ตั้งค่าไว้แล้วในโปรแกรม)

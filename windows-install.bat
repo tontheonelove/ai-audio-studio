@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-setlocal enabledelayedexpansion
+setlocal
 title AI Studio - Installer
 cd /d "%~dp0"
 
@@ -24,14 +24,30 @@ if errorlevel 1 goto :nonode
 echo [OK] พบ Node.js:
 node --version
 
-REM ---- [3] ตรวจ FFmpeg (เตือน ถ้าไม่มี) ----
-set HAS_FFMPEG=0
-where ffmpeg >nul 2>&1 && set HAS_FFMPEG=1
-if exist "%~dp0backend\ffmpeg.exe" set HAS_FFMPEG=1
-if "%HAS_FFMPEG%"=="0" (
-    echo [WARN] ไม่พบ FFmpeg! โหมดใส่ลิงก์ YouTube และบางฟีเจอร์อาจใช้ไม่ได้
-    echo        ดูวิธีลง FFmpeg ใน README.md
+REM ---- [3] ตรวจ/ติดตั้ง FFmpeg ----
+set "FFMPEG_EXE="
+if exist "%~dp0backend\ffmpeg.exe" (
+    "%~dp0backend\ffmpeg.exe" -version >nul 2>&1
+    if not errorlevel 1 set "FFMPEG_EXE=%~dp0backend\ffmpeg.exe"
 )
+if defined FFMPEG_EXE goto :ffmpeg_ready
+where ffmpeg >nul 2>&1
+if errorlevel 1 goto :download_ffmpeg
+ffmpeg -version >nul 2>&1
+if not errorlevel 1 set "FFMPEG_EXE=ffmpeg"
+if defined FFMPEG_EXE goto :ffmpeg_ready
+
+:download_ffmpeg
+echo.
+echo [..] ไม่พบ FFmpeg - กำลังดาวน์โหลด FFmpeg Essentials (~110 MB) ...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0windows-install-ffmpeg.ps1" -DestinationDirectory "%~dp0backend"
+if errorlevel 1 goto :ffmpegerror
+set "FFMPEG_EXE=%~dp0backend\ffmpeg.exe"
+
+:ffmpeg_ready
+"%FFMPEG_EXE%" -version >nul 2>&1
+if errorlevel 1 goto :ffmpegerror
+echo [OK] FFmpeg พร้อมใช้งาน
 
 REM ---- [4] สร้าง venv (ถ้ายังไม่มี) ----
 if not exist "%~dp0backend\venv\" (
@@ -105,6 +121,13 @@ echo [ERROR] เกิดข้อผิดพลาดระหว่างต�
 echo         ถ้าติดเรื่อง torch/CUDA หรือเน็ต ดู README.md ส่วน Troubleshooting
 goto :end
 
+:ffmpegerror
+echo.
+echo [ERROR] ดาวน์โหลดหรือตรวจสอบ FFmpeg ไม่สำเร็จ
+echo         ตรวจการเชื่อมต่ออินเทอร์เน็ต แล้วรัน installer ใหม่
+goto :end
+
 :end
 echo.
 pause
+exit /b 1
