@@ -73,7 +73,7 @@
 | Frontend | Next.js 15, TypeScript, Tailwind CSS, shadcn/ui |
 | Backend | FastAPI, Python |
 | AI Models | Whisper (faster-whisper), OmniVoice, audio-separator (UVR5) |
-| GPU | PyTorch + CUDA 12.6, ONNX Runtime GPU |
+| GPU | PyTorch + CUDA 12.6 / 12.8, ONNX Runtime GPU |
 | อื่นๆ | yt-dlp (ดาวน์โหลด YouTube), FFmpeg, Google Translate |
 
 ---
@@ -110,7 +110,7 @@
 
 ### ขั้นตอนที่ 1: ติดตั้งโปรแกรมที่ต้องมีก่อน
 1. **Python 3.10-3.12** → [python.org](https://www.python.org/downloads/) → ⚠️ **ติ๊ก "Add Python to PATH"** ตอนติดตั้ง!
-2. **Node.js 18+** → [nodejs.org](https://nodejs.org/)
+2. **Node.js 18.18+** → [nodejs.org](https://nodejs.org/)
 3. **FFmpeg** → [gyan.dev/ffmpeg/builds](https://www.gyan.dev/ffmpeg/builds/) (ดาวน์โหลด `ffmpeg-release-essentials.zip`)
 4. **Git** → [git-scm.com](https://git-scm.com/)
 
@@ -208,10 +208,11 @@ chmod +x linux-*.sh
 
 ### ❌ `torch` / CUDA ใช้ไม่ได้
 - ตรวจสอบว่าติดตั้ง **NVIDIA Driver** ล่าสุดแล้ว
-- โปรแกรมติดตั้ง PyTorch CUDA 12.6 ให้อัตโนมัติ — หากผิดพลาด ให้รันใน `backend/venv`:
+- สำหรับ GTX และ RTX 20/30/40 Series ใช้ PyTorch CUDA 12.6 — หากผิดพลาด ให้รันใน `backend/venv`:
   ```bash
   pip install torch==2.6.0+cu126 torchaudio==2.6.0+cu126 torchvision==0.21.0+cu126 --index-url https://download.pytorch.org/whl/cu126
   ```
+- สำหรับ RTX 50 Series ให้ลบ `backend\venv` แล้วรัน `windows-install-rtx50-only.bat` ใหม่ เพื่อให้ติดตั้ง PyTorch CUDA 12.8 ชุดที่ถูกต้อง
 
 ### ❌ ไม่พบ FFmpeg
 - ดาวน์โหลด FFmpeg แล้ววาง `ffmpeg.exe` ในโฟลเดอร์ `backend/`
